@@ -2,12 +2,12 @@
   "ver": "1.1.50",
   "importer": "prefab",
   "imported": true,
-  "uuid": "f917d83e-ca39-4806-93fb-989c301dd4a8",
+  "uuid": "65a18992-881f-4d68-9f34-8848620ff19b",
   "files": [
     ".json"
   ],
   "subMetas": {},
   "userData": {
-    "syncNodeName": "Walk1"
+    "syncNodeName": "Block"
   }
 }

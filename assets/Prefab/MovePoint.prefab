@@ -1,7 +1,7 @@
 [
   {
     "__type__": "cc.Prefab",
-    "_name": "Walk1",
+    "_name": "MovePoint",
     "_objFlags": 0,
     "__editorExtras__": {},
     "_native": "",
@@ -13,7 +13,7 @@
   },
   {
     "__type__": "cc.Node",
-    "_name": "Walk1",
+    "_name": "MovePoint",
     "_objFlags": 0,
     "__editorExtras__": {},
     "_parent": null,
@@ -22,13 +22,10 @@
     "_components": [
       {
         "__id__": 2
-      },
-      {
-        "__id__": 4
       }
     ],
     "_prefab": {
-      "__id__": 6
+      "__id__": 4
     },
     "_lpos": {
       "__type__": "cc.Vec3",
@@ -73,8 +70,8 @@
     },
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 97.11399999999995,
-      "height": 80.25024529447475
+      "width": 100,
+      "height": 100
     },
     "_anchorPoint": {
       "__type__": "cc.Vec2",
@@ -85,52 +82,7 @@
   },
   {
     "__type__": "cc.CompPrefabInfo",
-    "fileId": "d15utTsFpOWK8roGwhzzDL"
-  },
-  {
-    "__type__": "cc.Sprite",
-    "_name": "",
-    "_objFlags": 0,
-    "__editorExtras__": {},
-    "node": {
-      "__id__": 1
-    },
-    "_enabled": true,
-    "__prefab": {
-      "__id__": 5
-    },
-    "_customMaterial": null,
-    "_srcBlendFactor": 2,
-    "_dstBlendFactor": 4,
-    "_color": {
-      "__type__": "cc.Color",
-      "r": 255,
-      "g": 255,
-      "b": 255,
-      "a": 255
-    },
-    "_spriteFrame": {
-      "__uuid__": "ff14efcf-d288-403b-b53a-38cb258a1ddf@f9941",
-      "__expectedType__": "cc.SpriteFrame"
-    },
-    "_type": 0,
-    "_fillType": 0,
-    "_sizeMode": 0,
-    "_fillCenter": {
-      "__type__": "cc.Vec2",
-      "x": 0,
-      "y": 0
-    },
-    "_fillStart": 0,
-    "_fillRange": 0,
-    "_isTrimmedMode": true,
-    "_useGrayscale": false,
-    "_atlas": null,
-    "_id": ""
-  },
-  {
-    "__type__": "cc.CompPrefabInfo",
-    "fileId": "51J8OwkpRP34BLrnvfLNF7"
+    "fileId": "5ceBxwiVVGgKCsM+Mm+zYy"
   },
   {
     "__type__": "cc.PrefabInfo",
@@ -140,7 +92,8 @@
     "asset": {
       "__id__": 0
     },
-    "fileId": "fd8z2bsXVJzomTHWkkAe+f",
+    "fileId": "2cJqq1GzlCCJ20EMdvojuN",
+    "instance": null,
     "targetOverrides": null
   }
 ]
