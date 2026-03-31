@@ -2711,7 +2711,7 @@
     "_prefab": null,
     "_lpos": {
       "__type__": "cc.Vec3",
-      "x": 0,
+      "x": -2.091,
       "y": 0,
       "z": 0
     },
@@ -2765,7 +2765,7 @@
       "__expectedType__": "cc.AudioClip"
     },
     "backgroundAudio": {
-      "__uuid__": "f50a553d-efee-41e5-a9be-61deb0c330c3",
+      "__uuid__": "29224f9f-4e5b-4917-b8ec-8c9d68eda033",
       "__expectedType__": "cc.AudioClip"
     },
     "buttons": [

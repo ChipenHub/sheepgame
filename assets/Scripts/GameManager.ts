@@ -38,8 +38,7 @@ export class GameManager extends Component {
 
     // 每种类型出现次数（3 的倍数）
     // 48 → 总计 672 块，弧各 ~201 块（N≈67 位置，步距~5.5px，重合率≈94%）
-    @property
-    blocksPerType: number = 1000;
+    blocksPerType: number = 17;
 
     // ── 运行时数据 ───────────────────────────────────────────
     private _slotWorldPos: Vec3[] = [];
@@ -93,8 +92,8 @@ export class GameManager extends Component {
         // 左弧 238°→268°（30° 跨度，R=7×bs，最左点 x≈origin.x-370，不超出屏幕）
         //   pos=N-1 在 268°（靠中心底部）= 堆顶
         // 右弧 302°→272°（对称，pos=N-1 在 272°）= 堆顶朝中心
-        this.spawnArcCluster(origin, bs, leftTypes,  238, 268);
-        this.spawnArcCluster(origin, bs, rightTypes, 302, 272);
+        this.spawnArcCluster(origin, bs, leftTypes,  238, 260);
+        this.spawnArcCluster(origin, bs, rightTypes, 302, 280);
 
         this.refreshBlockedState();
     }
@@ -245,34 +244,70 @@ export class GameManager extends Component {
         }, 0.15);
     }
 
-    // ════════════════════════════════════════════════════════
-    //  遮挡检测
-    //  用世界坐标 + blockSize 计算，不依赖 UITransform
-    //  上层方块覆盖下层超过 20% → 不可点击
-    // ════════════════════════════════════════════════════════
+refreshBlockedState() {
+    // 1. 过滤有效方块
+    const activeBlocks = this._allBlocks.filter(b => 
+        b?.node?.isValid && 
+        !b.isInSlot && 
+        b.node.activeInHierarchy
+    );
 
-    refreshBlockedState() {
-        const active = this._allBlocks.filter(b => b?.node?.isValid && !b.isInSlot);
-        for (const block of active) {
-            const blocked = active.some(other =>
-                other !== block &&
-                other.layerIndex > block.layerIndex &&
-                this.coverageRatio(block, other) > 0.1   // 10% 即锁定
-            );
-            block.setBlocked(blocked);
+    if (activeBlocks.length === 0) return;
+
+    // 2. 按真实渲染顺序排序（children 数组后出现的 = 绘制在上层 = upper）
+    // 所有方块都在同一个父节点下（blockSpawnCenter.parent）
+    const parent = activeBlocks[0].node.parent!;
+    activeBlocks.sort((a, b) => {
+        const idxA = parent.children.indexOf(a.node);
+        const idxB = parent.children.indexOf(b.node);
+        return idxA - idxB;   // 索引越大 = 越靠后 = 越在上层
+    });
+
+    // 3. 遍历每个方块，检查“它后面（绘制在上）的所有方块”是否覆盖它
+    for (let i = 0; i < activeBlocks.length; i++) {
+        const lowerBlock = activeBlocks[i];
+        let totalCoveredRatio = 0;
+
+        const lowerBox = lowerBlock.node.getComponent(UITransform)?.getBoundingBoxToWorld();
+        if (!lowerBox) {
+            lowerBlock.setBlocked(false);
+            continue;
         }
-    }
+        const lowerArea = lowerBox.width * lowerBox.height;
+        if (lowerArea <= 0) {
+            lowerBlock.setBlocked(false);
+            continue;
+        }
 
-    private coverageRatio(lower: BlockItem, upper: BlockItem): number {
-        const bs = this.blockSize;
-        const lp = lower.node.getWorldPosition();
-        const up = upper.node.getWorldPosition();
-        const dx = Math.abs(lp.x - up.x);
-        const dy = Math.abs(lp.y - up.y);
-        if (dx >= bs || dy >= bs) return 0;
-        return ((bs - dx) * (bs - dy)) / (bs * bs);
-    }
+        // 只检查绘制顺序在它之后的方块（真正的 upper）
+        for (let j = i + 1; j < activeBlocks.length; j++) {
+            const upperBlock = activeBlocks[j];
 
+            const upperBox = upperBlock.node.getComponent(UITransform)?.getBoundingBoxToWorld();
+            if (!upperBox) continue;
+
+            const overlapXMin = Math.max(lowerBox.xMin, upperBox.xMin);
+            const overlapXMax = Math.min(lowerBox.xMax, upperBox.xMax);
+            const overlapYMin = Math.max(lowerBox.yMin, upperBox.yMin);
+            const overlapYMax = Math.min(lowerBox.yMax, upperBox.yMax);
+
+            if (overlapXMax <= overlapXMin || overlapYMax <= overlapYMin) continue;
+
+            const overlapArea = (overlapXMax - overlapXMin) * (overlapYMax - overlapYMin);
+            const coveredRatio = overlapArea / lowerArea;
+            totalCoveredRatio += coveredRatio;
+
+            // 优化：达到阈值就停止（可调高到 0.2~0.3 更严格）
+            if (totalCoveredRatio >= 0.3) break;
+        }
+
+        const isBlocked = totalCoveredRatio > 0.15;
+        lowerBlock.setBlocked(isBlocked);
+
+        // 调试用（建议先打开看日志）
+        // console.log(`方块 layerIndex=${lowerBlock.layerIndex} 遮挡比例: ${totalCoveredRatio.toFixed(3)} 锁定: ${isBlocked}`);
+    }
+}
     // ── 胜负 ─────────────────────────────────────────────────
     private onGameOver() {
         AudioManager.instance?.playGameOver();

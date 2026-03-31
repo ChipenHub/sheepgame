@@ -76,8 +76,8 @@
     },
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 107.37500000000003,
-      "height": 119.39311926605508
+      "width": 99999,
+      "height": 99999
     },
     "_anchorPoint": {
       "__type__": "cc.Vec2",
@@ -144,9 +144,6 @@
     "__prefab": {
       "__id__": 7
     },
-    "blockType": 0,
-    "layerIndex": 0,
-    "spriteFrame": null,
     "_id": ""
   },
   {
@@ -162,6 +159,7 @@
       "__id__": 0
     },
     "fileId": "d13+b3/h5BB6R3K9wgxyHu",
+    "instance": null,
     "targetOverrides": null
   }
 ]
